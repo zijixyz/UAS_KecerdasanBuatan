@@ -105,17 +105,17 @@ st.set_page_config(
     layout="wide",
 )
 
-st.title("🗺️Pencarian Jalur Kampus Dengan Algoritma A*")
+st.title("Pencarian Jalur Kampus Dengan Algoritma A*")
 st.write("Pilih lokasi awal dan tujuan, lalu klik **Cari Jalur Optimal**.")
 
 # ============================================================
 # 5. SIDEBAR: INPUT USER
 # ============================================================
 with st.sidebar:
-    st.header("⚙️ Pengaturan")
+    st.header("Pengaturan")
     semua_node = sorted(graph.keys())
-    start = st.selectbox("📍 Titik Awal", semua_node, index=0)
-    goal  = st.selectbox("🎯 Titik Tujuan", semua_node, index=len(semua_node) - 1)
+    start = st.selectbox("Titik Awal", semua_node, index=0)
+    goal  = st.selectbox("Titik Tujuan", semua_node, index=len(semua_node) - 1)
     st.divider()
     tampilkan_log = st.checkbox("Tampilkan proses langkah demi langkah", value=False)
     st.divider()
@@ -126,21 +126,21 @@ with st.sidebar:
 # 6. VALIDASI
 # ============================================================
 if start == goal:
-    st.warning("⚠️ Titik awal dan tujuan tidak boleh sama.")
+    st.warning("Titik awal dan tujuan tidak boleh sama.")
     st.stop()
 
 # ============================================================
 # 7. TOMBOL & EKSEKUSI
 # ============================================================
-if st.button("🔍 Cari Jalur Optimal", type="primary", use_container_width=True):
+if st.button("Cari Jalur Optimal", type="primary", use_container_width=True):
     mulai = time.time()
     jalur, biaya, langkah, log = a_star(start, goal, graph, heuristic)
     durasi = time.time() - mulai
 
     if jalur is None:
-        st.error("❌ Tidak ada jalur dari start ke goal.")
+        st.error("Tidak ada jalur dari start ke goal.")
     else:
-        st.success(f"🎯 Jalur ditemukan dalam {durasi*1000:.2f} ms")
+        st.success(f"Jalur ditemukan dalam {durasi*1000:.2f} ms")
 
         # --- Metrik ---
         col1, col2, col3, col4 = st.columns(4)
@@ -150,11 +150,11 @@ if st.button("🔍 Cari Jalur Optimal", type="primary", use_container_width=True
         col4.metric("Waktu", f"{durasi*1000:.2f} ms")
 
         # --- Jalur Teks ---
-        st.subheader("🛣️ Jalur Optimal")
+        st.subheader("Jalur Optimal")
         st.write(" → ".join(f"**{n}**" for n in jalur))
 
         # --- Visualisasi Peta ---
-        st.subheader("🗺️ Visualisasi Peta")
+        st.subheader("Visualisasi Peta")
         G = nx.Graph()
         for u, neighbors in graph.items():
             for v, w in neighbors.items():
@@ -186,7 +186,7 @@ if st.button("🔍 Cari Jalur Optimal", type="primary", use_container_width=True
 
         # --- Log Langkah ---
         if tampilkan_log:
-            st.subheader("📜 Proses Langkah demi Langkah")
+            st.subheader("Proses Langkah demi Langkah")
 
             df = pd.DataFrame([
                 {"Langkah": item["langkah"], "Node": item["node"],
