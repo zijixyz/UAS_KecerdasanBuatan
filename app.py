@@ -142,18 +142,18 @@ if st.button("Cari Jalur Optimal", type="primary", use_container_width=True):
     else:
         st.success(f"Jalur ditemukan dalam {durasi*1000:.2f} ms")
 
-        # --- Metrik ---
+        # Metrik
         col1, col2, col3, col4 = st.columns(4)
         col1.metric("Total Biaya", f"{biaya:.0f} m")
         col2.metric("Jumlah Pindah", f"{len(jalur) - 1} kali")
         col3.metric("Node Dieksplor", f"{langkah} node")
         col4.metric("Waktu", f"{durasi*1000:.2f} ms")
 
-        # --- Jalur Teks ---
+        # Jalur Teks
         st.subheader("Jalur Optimal")
         st.write(" → ".join(f"**{n}**" for n in jalur))
 
-        # --- Visualisasi Peta ---
+        # Visualisasi Peta
         st.subheader("Visualisasi Peta")
         G = nx.Graph()
         for u, neighbors in graph.items():
@@ -184,7 +184,7 @@ if st.button("Cari Jalur Optimal", type="primary", use_container_width=True):
         ax.axis("off")
         st.pyplot(fig)
 
-        # --- Log Langkah ---
+        # Log Langkah
         if tampilkan_log:
             st.subheader("Proses Langkah demi Langkah")
 
