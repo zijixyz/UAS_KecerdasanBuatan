@@ -6,28 +6,32 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 # ============================================================
-# 1. DATA KAMPUS
+# 1. DATA JALUR & KOORDINAT DI SEKITAR UNEJ
 # ============================================================
 graph = {
-    "Gerbang Utama":      {"Rektorat": 200, "Fakultas Teknik": 300},
-    "Rektorat":           {"Gerbang Utama": 200, "Perpustakaan": 150, "Fakultas Teknik": 250, "Fakultas Ekonomi": 200},
-    "Fakultas Teknik":    {"Gerbang Utama": 300, "Rektorat": 250, "Fakultas MIPA": 200, "Kantin Pusat": 180},
-    "Perpustakaan":       {"Rektorat": 150, "Fakultas Ekonomi": 120, "Fakultas MIPA": 220},
-    "Fakultas Ekonomi":   {"Rektorat": 200, "Perpustakaan": 120, "Fakultas Hukum": 160},
-    "Fakultas MIPA":      {"Fakultas Teknik": 200, "Perpustakaan": 220, "Kantin Pusat": 100, "Fakultas Hukum": 190},
-    "Fakultas Hukum":     {"Fakultas Ekonomi": 160, "Fakultas MIPA": 190, "Kantin Pusat": 140},
-    "Kantin Pusat":       {"Fakultas Teknik": 180, "Fakultas MIPA": 100, "Fakultas Hukum": 140},
+    "Bunderan Mastrip":   {"Wizzmie": 605, "Ayam Geprek Uye": 500},
+    "Ayam Geprek Uye":    {"Bunderan Mastrip": 500, "Basecamp": 600},
+    "Basecamp":           {"Ayam Geprek Uye": 600, "Jetos": 600},
+    "Jetos":              {"Basecamp": 600, "Takasimurah": 100},
+    "Wizzmie":            {"Bunderan Mastrip": 605, "Kopi Kenangan": 95},
+    "Kopi Kenangan":      {"Wizzmie": 95, "Bunderan DPRD": 500},
+    "Bunderan DPRD":      {"Kopi Kenangan": 500, "Bebek Galak 88": 400},
+    "Bebek Galak 88":     {"Bunderan DPRD": 400, "Blink-blink": 700},
+    "Blink-blink":        {"Bebek Galak 88": 700, "Takasimurah": 700},
+    "Takasimurah":        {"Jetos": 100, "Blink-blink": 700},
 }
 
 koordinat = {
-    "Gerbang Utama":    (0, 0),
-    "Rektorat":         (2, 1),
-    "Fakultas Teknik":  (1, 4),
-    "Perpustakaan":     (4, 2),
-    "Fakultas Ekonomi": (5, 1),
-    "Fakultas MIPA":    (3, 5),
-    "Fakultas Hukum":   (6, 3),
-    "Kantin Pusat":     (4, 6),
+    "Bunderan Mastrip": (0, 10),
+    "Ayam Geprek Uye":  (4, 10),
+    "Basecamp":  (7, 10),
+    "Jetos":     (10, 6),
+    "Takasimurah": (9, 5),
+    "Kopi Kenangan":    (0, 5),
+    "Wizzmie":         (0, 4),
+    "Bunderan DPRD":     (0, 0),
+    "Bebek Galak 88":   (3, 0),
+    "Blink-blink":    (8, 1)
 }
 
 # ============================================================
@@ -100,13 +104,13 @@ def a_star(start, goal, graph, heuristic):
 # 4. KONFIGURASI HALAMAN
 # ============================================================
 st.set_page_config(
-    page_title="Algoritma A*",
-    page_icon="🗺️",
+    page_title="A* UNEJ",
+    page_icon="📍",
     layout="wide",
 )
 
-st.title("Pencarian Jalur Kampus Dengan Algoritma A*")
-st.write("Pilih lokasi awal dan tujuan, lalu klik **Cari Jalur Optimal**.")
+st.title("Pencarian Jalur Terdekat Di Sekitar UNEJ Dengan Algoritma A*")
+st.write("Pilih lokasi awal dan tujuan, lalu klik **Cari Jalur Optimal** untuk menemukan rute terpendek.")
 
 # ============================================================
 # 5. SIDEBAR: INPUT USER
@@ -130,7 +134,7 @@ if start == goal:
     st.stop()
 
 # ============================================================
-# 7. TOMBOL & EKSEKUSI
+# 7. TOMBOL & GAMBAR
 # ============================================================
 if st.button("Cari Jalur Optimal", type="primary", use_container_width=True):
     mulai = time.time()
